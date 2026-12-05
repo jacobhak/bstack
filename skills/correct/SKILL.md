@@ -1,8 +1,7 @@
 ---
 name: correct
-description: Turn a mistake that keeps recurring into a type, lint, test or check that prevents it, and fix the existing instances.
+description: Turn a recurring mistake into a type, lint, test or check that prevents it, and fix the existing instances. Use when the user corrects the same thing a second time, or asks to stop a class of mistake from recurring.
 argument-hint: <the correction or pattern; or a PR, review thread or session to mine>
-disable-model-invocation: true
 ---
 
 The correction or pattern is given after this skill or earlier in the conversation.

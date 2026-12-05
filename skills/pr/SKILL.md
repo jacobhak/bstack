@@ -1,6 +1,6 @@
 ---
 name: pr
-description: Open a pull request for the current branch and own it until it is ready to merge - checks green, every review comment answered, no conflict with the base. Use when asked to open, update, squash, rebase or babysit a PR, when told a PR has a comment, a failing check or a conflict, or when finished work on a branch should go up for review.
+description: Open a PR for the current branch and own it until it is ready to merge - checks green, every review comment answered, no conflict. Use when asked to open, update, squash, rebase or babysit a PR, when a PR has a comment, failing check or conflict, or when finished work should go up for review.
 ---
 
 Take the current branch to a pull request that is ready for the user to merge, and keep it there. The same loop applies whether the PR is new or already open: start at step 1 for a new one, at step 4 for an existing one.
@@ -15,7 +15,7 @@ The global merge, push and CI rules apply. In addition: never deploy or apply, n
 - `git fetch origin --prune`. The base is the repo's default branch (`gh repo view --json defaultBranchRef`).
 - `git status --short`: commit what belongs to this change and nothing else.
 - `git log --oneline origin/<base>..HEAD` shows what the PR will contain. Empty means there is nothing to open.
-- Apply the `deslop` skill (`~/.agents/skills/deslop/SKILL.md`) to the diff.
+- Apply the `deslop` skill to the diff.
 - Run the repo's own checks locally first when it has them (pre-commit, lint, tests).
 
 ## 2. One commit

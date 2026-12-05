@@ -3,14 +3,14 @@
 Jacob's agent principles and shared skills, for mu, omp and Claude Code.
 
 - `principles.md`: the global instructions every session loads.
-- `skills/`: shared skills. `pr`, `wt`, `wrap` and `browser-relay-over-ssh` are offered to the model. `bugfix`, `correct`, `deslop`, `long-run` and `review` are invoke-only (`/skill:<name>` in mu and omp, `/<name>` in Claude Code), so they cost nothing until used.
+- `skills/`: shared skills, all offered to the model and invocable as `/skill:<name>` (mu, omp) or `/<name>` (Claude Code). Only the descriptions load every session, so `test/skills_test.sh` caps each at 300 characters.
 
 ## Install
 
-Clone to `~/code/private/bstack` and run `./install.sh`. It links `principles.md` to `~/.omp/agent/global-instructions.md` and each skill into `~/.agents/skills` and `~/.claude/skills`. The `AGENTS.md`/`CLAUDE.md` files that include `global-instructions.md` are in yadm.
+Clone to `~/code/private/bstack` and run `./install.sh`. It links `principles.md` to `~/.omp/agent/global-instructions.md` (included by the omp/mu profile `AGENTS.md` files in yadm) and to `CLAUDE.md` in Claude Code's config dirs (`~/.claude`, and `~/.claude-private` when it exists), and each skill into `~/.agents/skills` and those config dirs' `skills/`. Don't also keep a `~/CLAUDE.md`: Claude Code would load the principles twice in sessions under `~`. yadm tracks some of these links home-relative so they resolve on macOS and Linux; `install.sh` accepts any link that resolves to the right file. `test/install_test.sh` tests it.
 
 ## Rules for changing it
 
 - Each rule lives in one layer: `principles.md`, one skill, or a repo's `AGENTS.md`.
-- Nothing that fans out, loops or spawns a panel runs unless invoked, and each states its cap.
+- A skill that fans out or loops states its cap; panels run only when the user asks for one.
 - Measure before adding: a new skill or principle needs a recurring cost or mistake it removes.

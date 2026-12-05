@@ -1,13 +1,12 @@
 ---
 name: deslop
-description: Strip AI slop from the current diff - narrating or historical comments, plan and session references, overclaiming and filler prose, duplicated or stale docs. A hygiene pass, not a correctness review.
+description: Strip AI slop from the current diff - narrating or historical comments, plan and session references, overclaiming prose, duplicated or stale docs. Use before opening a PR, or when asked to clean up a change or make it PR-ready.
 argument-hint: <optional files or dirs; defaults to the current diff>
-disable-model-invocation: true
 ---
 
 ## Scope
 
-Only what this change touches: `git diff --stat origin/<base>...HEAD` plus uncommitted changes, or the paths given. Leave unrelated untracked files and pre-existing text outside the diff alone. Do it inline; for a diff over about 30 files, hand it to one subagent on the cheapest capable model with a cost cap.
+Only what this change touches: `git diff --stat origin/<base>...HEAD` plus uncommitted changes, or the paths given. Leave unrelated untracked files and pre-existing text outside the diff alone. Do it inline; for a diff over about 30 files, hand it to one subagent on the cheapest capable model, with a cost cap where the harness has one.
 
 ## What to fix
 

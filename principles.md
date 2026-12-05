@@ -18,7 +18,7 @@ When the user tells you a fact about their own setup or what they just did, take
 
 - Make the smallest change that solves the problem. Remove dead weight before adding anything.
 - Fix the root cause. A guard counts as a fix only when the state it guards is legitimate. After two failed fixes that share an assumption, test the assumption before trying a third.
-- When the same correction comes up twice, encode it in structure (a type, lint, test or CI check) rather than in more prose (`~/.agents/skills/correct/SKILL.md`).
+- When the same correction comes up twice, encode it in structure (a type, lint, test or CI check) rather than in more prose (the `correct` skill).
 - Prefer a script or codemod the reviewer can rerun over many hand edits.
 
 ## Tests and verification
@@ -65,7 +65,7 @@ Cost grows with context size times turns, so every token should earn its place. 
 - Read selectively: search first, then read only the range you need. Don't reread what you already have. Ask commands for only the part you need.
 - Spawn subagents only for independent slices or bulk. Before a fan-out, say how many and why, and give each a cost cap where the harness has one. Never run several reviewers or auditors over the same material unless the user asked for a panel.
 - No loop without a stop: every iterate-until-done has an iteration or cost cap stated up front.
-- Work that will not fit in one session follows `~/.agents/skills/long-run/SKILL.md`: phases, a handoff file and a fresh session per phase, not one session compacting itself. Before starting or resuming long work, check whether it is already running or done.
+- Work that will not fit in one session uses the `long-run` skill: phases, a handoff file and a fresh session per phase, not one session compacting itself. Before starting or resuming long work, check whether it is already running or done.
 
 Saving context never justifies skipping verification or cutting scope.
 
@@ -83,6 +83,6 @@ In OMP and mu, when a command requires live user keyboard input, such as a sudo 
 
 This machine's configuration must stay reproducible. Never edit a config file, install a package or change system state ad hoc. Before touching a file outside a project repo, find which of these owns it and make the change there; if unclear, stop and ask.
 
-- **Agent principles and shared skills**: **bstack** (`~/code/private/bstack`, repo `jacobhak/bstack`). `install.sh` links them into `~/.agents/skills`, `~/.claude/skills` and `~/.omp/agent/global-instructions.md`. Changes go through a PR there.
+- **Agent principles and shared skills**: **bstack** (`~/code/private/bstack`, repo `jacobhak/bstack`). `install.sh` links them into `~/.agents/skills`, `~/.omp/agent/global-instructions.md`, and `CLAUDE.md` and `skills/` in `~/.claude` and `~/.claude-private`. Changes go through a PR there.
 - **Dotfiles** (shell, editor, other agent settings, profile-only skills under `~/.omp/profiles/<name>/agent/skills`): **yadm**, repo `jacobhak/dotfiles`. Run `yadm list | grep <path>` first; a change made there is committed and pushed (see Git). A `##class...,template` suffix means the file on disk is generated: edit the template, then run `yadm alt`.
 - **Anything else system-level** (packages, kernel or `/etc` config, VM bootstrap): `~/code/private/dev-vm-setup`, as an idempotent script under `scripts/` plus config under `config/`. Read its README first.

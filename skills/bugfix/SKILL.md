@@ -1,8 +1,7 @@
 ---
 name: bugfix
-description: Fix a bug by reproducing it, finding the root cause with evidence and verifying the fix where the bug showed up.
-argument-hint: <the bug: symptom, where it shows, how to trigger it>
-disable-model-invocation: true
+description: Fix a bug by reproducing it, finding the root cause with evidence, locking it in with a regression test and verifying where it showed up. Use when asked to fix a bug, a crash, a failing test or wrong behaviour.
+argument-hint: "<the bug: symptom, where it shows, how to trigger it>"
 ---
 
 The bug is described after this skill or earlier in the conversation.
