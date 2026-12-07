@@ -14,3 +14,8 @@ Clone to `~/code/private/bstack` and run `./install.sh`. It links `principles.md
 - Each rule lives in one layer: `principles.md`, one skill, or a repo's `AGENTS.md`.
 - A skill that fans out or loops states its cap; panels run only when the user asks for one.
 - Measure before adding: a new skill or principle needs a recurring cost or mistake it removes.
+
+## Credits
+
+- [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan, which inspired bstack.
+- [tstack](https://github.com/t3dotgg/tstack) by Theo Browne: `full-send` and `full-stop` are adapted from its skills of the same names.
