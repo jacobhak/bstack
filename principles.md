@@ -63,9 +63,9 @@ Cost grows with context size times turns, so every token should earn its place. 
 
 - Send bulk to subagents: wide searches, long logs, large files and screenshots go to a subagent, which returns a summary. Give it paths, not pasted contents.
 - Read selectively: search first, then read only the range you need. Don't reread what you already have. Ask commands for only the part you need.
-- Spawn subagents only for independent slices or bulk. Before a fan-out, say how many and why, and give each a cost cap where the harness has one. Never run several reviewers or auditors over the same material unless the user asked for a panel.
+- Spawn subagents only for independent slices, bulk, or `long-run` phases. Before a fan-out, say how many and why, and give each a cost cap where the harness has one. Never run several reviewers or auditors over the same material unless the user asked for a panel.
 - No loop without a stop: every iterate-until-done has an iteration or cost cap stated up front.
-- Work that will not fit in one session uses the `long-run` skill: phases, a handoff file and a fresh session per phase, not one session compacting itself. Before starting or resuming long work, check whether it is already running or done.
+- Work that will not fit in one session uses the `long-run` skill: phases, a handoff file and a fresh subagent per phase, not one session compacting itself. Before starting or resuming long work, check whether it is already running or done.
 
 Saving context never justifies skipping verification or cutting scope.
 
