@@ -20,8 +20,8 @@ The global merge, push and CI rules apply. In addition: never deploy or apply, n
 
 ## 2. One commit
 
-- A PR is one signed commit on top of the latest base. Squash before opening and again after every fix: `git reset --soft origin/<base> && git commit -S`, or `git commit --amend` for a fix to the single commit.
-- Rebase onto `origin/<base>` whenever the base has moved; resolve conflicts rather than merging the base in.
+- Squash your commits from the branch point (`git reset --soft "$(git merge-base HEAD origin/<base>)" && git commit -S`). Resetting to a newer base can revert intervening changes. For fixes use `git commit --amend -S`.
+- When the global rules call for a rebase, rebase onto `origin/<base>` and resolve conflicts rather than merging the base in.
 - Plain `--force` never.
 - Keep several commits only when the user asks for them, or when the branch has commits by someone else.
 
@@ -42,7 +42,7 @@ After opening, and after every push, check all three without being told:
   - `gh api repos/<owner>/<repo>/pulls/<n>/comments --paginate` (inline threads)
   - `gh pr view <n> --json reviews,comments,reviewDecision`
   - unresolved threads: GraphQL `pullRequest.reviewThreads { isResolved, comments }`
-- **Base**: `gh pr view <n> --json mergeable,mergeStateStatus`. Behind or conflicting means rebase (step 2).
+- **Base**: `gh pr view <n> --json mergeable,mergeStateStatus`. Recheck unknown mergeability before declaring readiness. For conflicts or a gate requiring a current base, see step 2. A mergeable PR can be ready with a newer base if all gates pass.
 
 Wait with `gh pr checks <n> --watch --fail-fast`, or the harness's own wait for a background job. Never `sleep` in a loop, and never rerun a wait that has already hung or been cancelled: look at the state directly instead.
 

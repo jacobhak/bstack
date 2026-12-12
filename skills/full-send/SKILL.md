@@ -31,7 +31,7 @@ All true on the latest commit:
 - Required checks are green. A failure outside this diff is not waved through: say which and why, and `ask`.
 - Review bots have finished and each finding is fixed or dismissed with a written reason; a bot's "needs human review" can be ignored when you are confident.
 - No human review asks for changes and every thread is answered.
-- The branch is up to date with the base and GitHub reports it mergeable.
+- GitHub reports the PR mergeable and no repository rule blocks the merge.
 
 ## Asking
 

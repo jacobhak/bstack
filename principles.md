@@ -39,12 +39,14 @@ The exception is yadm (the dotfiles repo): a change to a tracked or newly tracke
 
 Other agent sessions may share a repo's primary checkout. Do anything beyond a quick one-file edit in a worktree (the `wt` skill). If you are already mid-task in the primary checkout, keep going, but say so.
 
+Before editing on GitHub projects, compare intended paths with open PRs once (`gh pr list --limit 50 --json number,files`, filter to matching paths). Flag overlaps by PR number and path. Keep shared edits narrow; a shared file alone is not a dependency or a reason to wait.
+
 ## Pull requests
 
 Opening and updating PRs, drafts included, is fine. For anything to do with a PR follow the `pr` skill. These hold even when it is not loaded:
 
 - Never merge. The user merges, unless they tell you to in this conversation, and that covers that one PR only.
-- One signed commit per PR, rebased on the latest base, pushed with `--force-with-lease`.
+- One signed commit per PR. Use `--force-with-lease` for rewritten history. Rebase only for a conflict, a confirmed integration failure, a repository requirement or an explicit request, not just because the base moved.
 - After every push, check CI, review comments and conflicts yourself. The user should not have to tell you a comment or a failure exists.
 
 ## Production and remote state
