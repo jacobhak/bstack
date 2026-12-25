@@ -25,6 +25,10 @@ When the user tells you a fact about their own setup or what they just did, take
 
 Write real tests for a change instead of ad hoc checks, and run them. Tests assert behaviour a user or caller can observe, not implementation details. A flaky test is a bug: find the cause and fix it, never dismiss it as pre-existing noise. No sleeps in tests. Verify on the real artifact: a UI change by looking at the rendered page with realistic data, a device change on the device. When reporting a measured number, say what limits it and rule out measuring the wrong thing.
 
+## Remote execution
+
+In repos with `offload.toml`, run builds, tests, checks and other computationally expensive commands with `offload run -- <command>`, unless the repo specifies an exception. Put flags before `--`: `--os macos` for Mac-specific commands, `--os linux` for Linux-specific commands, and `--fetch <path>` to retrieve ignored artifacts. Keep lightweight editing and inspection local. If offload is unavailable, ask before running those commands locally.
+
 ## Waiting
 
 Never wait with `sleep`, and never set a long timeout on a command that may hang. Wait on the thing itself: a check, a job's status, a log line. If a command hung or the user cancelled it, do not run it again unchanged: find out why it hung first. When the user sends a message while you work, read it and answer it before doing anything else.
